@@ -1,0 +1,195 @@
+{
+  "model": "Qwen4-35B-A3B",
+  "load_s": 30.8,
+  "vram_loaded_gb": {
+    "gpu_0": {
+      "alloc_gb": 35.05,
+      "reserved_gb": 35.08
+    },
+    "gpu_1": {
+      "alloc_gb": 35.02,
+      "reserved_gb": 35.05
+    }
+  },
+  "peak_vram_gb": {
+    "gpu_0": 35.21,
+    "gpu_1": 35.16
+  },
+  "cache_type": "DynamicCache",
+  "n_kv_anchor_layers": 10,
+  "kv_anchor_layers": [
+    [
+      3,
+      [
+        1,
+        2,
+        23,
+        256
+      ],
+      "cuda:0"
+    ],
+    [
+      7,
+      [
+        1,
+        2,
+        23,
+        256
+      ],
+      "cuda:0"
+    ],
+    [
+      11,
+      [
+        1,
+        2,
+        23,
+        256
+      ],
+      "cuda:0"
+    ],
+    [
+      15,
+      [
+        1,
+        2,
+        23,
+        256
+      ],
+      "cuda:0"
+    ],
+    [
+      19,
+      [
+        1,
+        2,
+        23,
+        256
+      ],
+      "cuda:0"
+    ],
+    [
+      23,
+      [
+        1,
+        2,
+        23,
+        256
+      ],
+      "cuda:1"
+    ],
+    [
+      27,
+      [
+        1,
+        2,
+        23,
+        256
+      ],
+      "cuda:1"
+    ],
+    [
+      31,
+      [
+        1,
+        2,
+        23,
+        256
+      ],
+      "cuda:1"
+    ],
+    [
+      35,
+      [
+        1,
+        2,
+        23,
+        256
+      ],
+      "cuda:1"
+    ],
+    [
+      39,
+      [
+        1,
+        2,
+        23,
+        256
+      ],
+      "cuda:1"
+    ]
+  ],
+  "n_prompts": 5,
+  "n_correct": 4,
+  "n_closed": 5,
+  "mean_think_tokens": 224.8,
+  "mean_wall_s": 118.11,
+  "mean_tok_per_s": 4.68,
+  "results": [
+    {
+      "id": "gsm8k_1",
+      "gold": "22",
+      "pred": "22",
+      "correct": true,
+      "closed": true,
+      "total_new_tokens": 111,
+      "think_tokens": 35,
+      "ans_tokens": 76,
+      "wall_s": 25.14,
+      "tok_per_s": 4.42,
+      "tail_preview": "## Step-by-Step\n\n**Start:** Janet has 3 apples.\n\n**Buy apples:** 4 bags × 6 apples per bag = 24 apples\n\n**Total after buying:** 3 + 24 = 27 apples\n\n**Give away:** 27 − 5 = 22 apples\n\n\\boxed{22}<|im_end|>"
+    },
+    {
+      "id": "gsm8k_2",
+      "gold": "270",
+      "pred": "270",
+      "correct": true,
+      "closed": true,
+      "total_new_tokens": 187,
+      "think_tokens": 34,
+      "ans_tokens": 153,
+      "wall_s": 37.53,
+      "tok_per_s": 4.98,
+      "tail_preview": "## Setting Up\n\nDistance = rate × time, computed for each leg of the trip and then added.\n\n**First leg:** 60 miles per hour for 2.5 hours\n\n$$d_1 = 60 \\times 2.5 = 150 \\text{ miles}$$\n\n**Second leg:** 80 miles per hour for"
+    },
+    {
+      "id": "math_1",
+      "gold": "38",
+      "pred": "38",
+      "correct": true,
+      "closed": true,
+      "total_new_tokens": 1183,
+      "think_tokens": 574,
+      "ans_tokens": 609,
+      "wall_s": 257.81,
+      "tok_per_s": 4.59,
+      "tail_preview": "## Setting Up\n\nWe want $n^2 - 19n + 99 = k^2$ for some non‑negative integer $k$.\n\nMultiply by 4 to complete the square:\n\n$$4n^2 - 76n + 396 = 4k^2$$\n$$(2n-19)^2 - 361 + 396 = 4k^2$$\n$$(2n-19)^2 + 35 = (2k)^2$$\n\n## Factor"
+    },
+    {
+      "id": "math_2",
+      "gold": "35",
+      "pred": "35",
+      "correct": true,
+      "closed": true,
+      "total_new_tokens": 509,
+      "think_tokens": 130,
+      "ans_tokens": 379,
+      "wall_s": 107.02,
+      "tok_per_s": 4.76,
+      "tail_preview": "## Setting Up\n\nLet the digits be $d_1d_2d_3d_4$ where $d_1 \\ge 1$ (since it's a 4-digit number) and\n\n$$d_1 + d_2 + d_3 + d_4 = 5.$$\n\n## Substitution\n\nLet $e_1 = d_1 - 1 \\ge 0$. Then\n\n$$e_1 + d_2 + d_3 + d_4 = 4,$$\n\nwith "
+    },
+    {
+      "id": "aime_1",
+      "gold": "1421",
+      "pred": "1458",
+      "correct": false,
+      "closed": true,
+      "total_new_tokens": 775,
+      "think_tokens": 351,
+      "ans_tokens": 424,
+      "wall_s": 163.05,
+      "tok_per_s": 4.75,
+      "tail_preview": "## Setting Up\n\nWe need $k^2 + k + 1 \\equiv 0 \\pmod 7$. Testing all residues mod 7:\n\n| $k \\bmod 7$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|---|\n| $k^2+k+1$ | 1 | 3 | **7** | 13 | **21** | 31 | 43 |\n| mo"
+    }
+  ]
+}

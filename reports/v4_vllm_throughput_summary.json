@@ -1,0 +1,310 @@
+{
+  "experiment_id": "v4-vllm-throughput-bench",
+  "started_at": "2027-01-01T08:43:50.270166+00:00",
+  "finished_at": "2027-01-01T10:00:01.976351+00:00",
+  "git": {
+    "commit": "ce7a56ad826212cac727d38b2f84a87090c4221a",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Linux-5.4.0-42-generic-x86_64-with-glibc2.31",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "packages": {
+      "state-inference": null,
+      "PyYAML": "6.0.1",
+      "torch": "2.10.0",
+      "transformers": "5.5.3",
+      "peft": "0.10.0",
+      "datasets": "2.19.0",
+      "vllm": "0.19.0"
+    },
+    "cuda_version": null,
+    "gpu_information": null,
+    "gpu_status": "not_inspected_cpu_only_smoke"
+  },
+  "args": {
+    "experiment_id": "v4-vllm-throughput-bench",
+    "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+    "kt1_probe_dir": "results/runs/dualgate-v2/kt1-causal-probe-vllm-001",
+    "kt1_feat_dir": "results/runs/dualgate-v2/kt1-features-ch2-001",
+    "md_probe_dir": "results/runs/dualgate-v2/v2-multidomain-vllm-001",
+    "md_feat_dir": "results/runs/dualgate-v2/v2-code-adapt-001",
+    "gsm8k_jsonl": "data/ch3/test_gsm8k.jsonl",
+    "math500_jsonl": "data/ch3/test_math500.jsonl",
+    "mbpp_jsonl": "data/dualgate_v2/mbpp_test_200.jsonl",
+    "n_per_task": 64,
+    "max_thinking_math": 4096,
+    "max_thinking_mbpp": 2048,
+    "max_answer_tokens": 1024,
+    "gpu_mem_util": 0.8,
+    "mtp_k": 4,
+    "seed": 42,
+    "output_dir": "results/runs/dualgate-v2"
+  },
+  "results": {
+    "vanilla_vllm": {
+      "gsm8k": {
+        "full": {
+          "n": 64,
+          "acc_pct": 93.75,
+          "wall_s": 202.86,
+          "mean_s_per_req": 3.17,
+          "total_tokens": 199572,
+          "mean_total_tokens": 3118.3,
+          "useful_tok_per_s": 983.8,
+          "req_per_min": 18.93,
+          "mean_calls": 0.0,
+          "probe_overhead_s": 0.0
+        },
+        "deer_095": {
+          "n": 64,
+          "acc_pct": 95.31,
+          "wall_s": 351.35,
+          "mean_s_per_req": 5.49,
+          "total_tokens": 124983,
+          "mean_total_tokens": 1952.9,
+          "mean_rej_trial_tokens": 22.9,
+          "useful_tok_per_s": 351.5,
+          "req_per_min": 10.93,
+          "mean_calls": 2.25,
+          "probe_overhead_s": 0.0
+        },
+        "deer_099": {
+          "n": 64,
+          "acc_pct": 90.62,
+          "wall_s": 490.78,
+          "mean_s_per_req": 7.67,
+          "total_tokens": 205415,
+          "mean_total_tokens": 3209.6,
+          "mean_rej_trial_tokens": 56.8,
+          "useful_tok_per_s": 411.1,
+          "req_per_min": 7.82,
+          "mean_calls": 4.0,
+          "probe_overhead_s": 0.0
+        },
+        "dualgate": {
+          "n": 64,
+          "acc_pct": 98.44,
+          "wall_s": 147.14,
+          "gen_wall_s": 144.65,
+          "probe_overhead_s": 2.49,
+          "mean_s_per_req": 2.3,
+          "total_tokens": 82463,
+          "mean_total_tokens": 1288.5,
+          "useful_tok_per_s": 560.4,
+          "req_per_min": 26.1,
+          "mean_calls": 1.11
+        },
+        "speedup_dg_vs_full": 1.379,
+        "speedup_dg_vs_deer95": 2.388,
+        "speedup_dg_vs_deer99": 3.335
+      },
+      "math500": {
+        "full": {
+          "n": 64,
+          "acc_pct": 76.56,
+          "wall_s": 254.77,
+          "mean_s_per_req": 3.98,
+          "total_tokens": 236147,
+          "mean_total_tokens": 3689.8,
+          "useful_tok_per_s": 926.9,
+          "req_per_min": 15.07,
+          "mean_calls": 0.0,
+          "probe_overhead_s": 0.0
+        },
+        "deer_095": {
+          "n": 64,
+          "acc_pct": 82.81,
+          "wall_s": 490.61,
+          "mean_s_per_req": 7.67,
+          "total_tokens": 152751,
+          "mean_total_tokens": 2386.7,
+          "mean_rej_trial_tokens": 48.9,
+          "useful_tok_per_s": 305.0,
+          "req_per_min": 7.83,
+          "mean_calls": 3.7,
+          "probe_overhead_s": 0.0
+        },
+        "deer_099": {
+          "n": 64,
+          "acc_pct": 78.12,
+          "wall_s": 634.4,
+          "mean_s_per_req": 9.91,
+          "total_tokens": 212535,
+          "mean_total_tokens": 3320.9,
+          "mean_rej_trial_tokens": 75.6,
+          "useful_tok_per_s": 327.4,
+          "req_per_min": 6.05,
+          "mean_calls": 4.98,
+          "probe_overhead_s": 0.0
+        },
+        "dualgate": {
+          "n": 64,
+          "acc_pct": 81.25,
+          "wall_s": 182.5,
+          "gen_wall_s": 178.3,
+          "probe_overhead_s": 4.2,
+          "mean_s_per_req": 2.85,
+          "total_tokens": 159749,
+          "mean_total_tokens": 2496.1,
+          "useful_tok_per_s": 875.4,
+          "req_per_min": 21.04,
+          "mean_calls": 1.88
+        },
+        "speedup_dg_vs_full": 1.396,
+        "speedup_dg_vs_deer95": 2.688,
+        "speedup_dg_vs_deer99": 3.476
+      },
+      "mbpp": {
+        "full": {
+          "n": 64,
+          "acc_pct": 68.75,
+          "wall_s": 105.12,
+          "mean_s_per_req": 1.64,
+          "total_tokens": 64236,
+          "mean_total_tokens": 1003.7,
+          "useful_tok_per_s": 611.1,
+          "req_per_min": 36.53,
+          "mean_calls": 0.0,
+          "probe_overhead_s": 0.0
+        },
+        "deer_095": {
+          "n": 64,
+          "acc_pct": 64.06,
+          "wall_s": 188.62,
+          "mean_s_per_req": 2.95,
+          "total_tokens": 51143,
+          "mean_total_tokens": 799.1,
+          "mean_rej_trial_tokens": 34.5,
+          "useful_tok_per_s": 259.4,
+          "req_per_min": 20.36,
+          "mean_calls": 0.89,
+          "probe_overhead_s": 0.0
+        },
+        "deer_099": {
+          "n": 64,
+          "acc_pct": 62.5,
+          "wall_s": 216.71,
+          "mean_s_per_req": 3.39,
+          "total_tokens": 61231,
+          "mean_total_tokens": 956.7,
+          "mean_rej_trial_tokens": 47.9,
+          "useful_tok_per_s": 268.4,
+          "req_per_min": 17.72,
+          "mean_calls": 0.97,
+          "probe_overhead_s": 0.0
+        },
+        "dualgate": {
+          "n": 64,
+          "acc_pct": 70.31,
+          "wall_s": 91.87,
+          "gen_wall_s": 89.8,
+          "probe_overhead_s": 2.07,
+          "mean_s_per_req": 1.44,
+          "total_tokens": 51953,
+          "mean_total_tokens": 811.8,
+          "useful_tok_per_s": 565.5,
+          "req_per_min": 41.8,
+          "mean_calls": 0.92
+        },
+        "speedup_dg_vs_full": 1.144,
+        "speedup_dg_vs_deer95": 2.053,
+        "speedup_dg_vs_deer99": 2.359
+      }
+    },
+    "mtp_vllm": {
+      "gsm8k": {
+        "full_mtp": {
+          "n": 64,
+          "acc_pct": 93.75,
+          "wall_s": 234.93,
+          "mean_s_per_req": 3.67,
+          "total_tokens": 207875,
+          "mean_total_tokens": 3248.0,
+          "useful_tok_per_s": 884.9,
+          "req_per_min": 16.35,
+          "mean_calls": 0.0,
+          "probe_overhead_s": 0.0
+        },
+        "dualgate_mtp": {
+          "n": 64,
+          "acc_pct": 93.75,
+          "wall_s": 146.98,
+          "gen_wall_s": 144.5,
+          "probe_overhead_s": 2.49,
+          "mean_s_per_req": 2.3,
+          "total_tokens": 77154,
+          "mean_total_tokens": 1205.5,
+          "useful_tok_per_s": 524.9,
+          "req_per_min": 26.13,
+          "mean_calls": 1.11
+        },
+        "speedup_joint_vs_vanilla_full": 1.38,
+        "speedup_joint_vs_mtp_full": 1.598,
+        "speedup_joint_vs_deer99": 3.339
+      },
+      "math500": {
+        "full_mtp": {
+          "n": 64,
+          "acc_pct": 81.25,
+          "wall_s": 289.42,
+          "mean_s_per_req": 4.52,
+          "total_tokens": 234498,
+          "mean_total_tokens": 3664.0,
+          "useful_tok_per_s": 810.2,
+          "req_per_min": 13.27,
+          "mean_calls": 0.0,
+          "probe_overhead_s": 0.0
+        },
+        "dualgate_mtp": {
+          "n": 64,
+          "acc_pct": 81.25,
+          "wall_s": 187.62,
+          "gen_wall_s": 183.42,
+          "probe_overhead_s": 4.2,
+          "mean_s_per_req": 2.93,
+          "total_tokens": 159573,
+          "mean_total_tokens": 2493.3,
+          "useful_tok_per_s": 850.5,
+          "req_per_min": 20.47,
+          "mean_calls": 1.88
+        },
+        "speedup_joint_vs_vanilla_full": 1.358,
+        "speedup_joint_vs_mtp_full": 1.543,
+        "speedup_joint_vs_deer99": 3.381
+      },
+      "mbpp": {
+        "full_mtp": {
+          "n": 64,
+          "acc_pct": 67.19,
+          "wall_s": 104.13,
+          "mean_s_per_req": 1.63,
+          "total_tokens": 62462,
+          "mean_total_tokens": 976.0,
+          "useful_tok_per_s": 599.9,
+          "req_per_min": 36.88,
+          "mean_calls": 0.0,
+          "probe_overhead_s": 0.0
+        },
+        "dualgate_mtp": {
+          "n": 64,
+          "acc_pct": 68.75,
+          "wall_s": 88.31,
+          "gen_wall_s": 86.24,
+          "probe_overhead_s": 2.07,
+          "mean_s_per_req": 1.38,
+          "total_tokens": 52646,
+          "mean_total_tokens": 822.6,
+          "useful_tok_per_s": 596.2,
+          "req_per_min": 43.48,
+          "mean_calls": 0.92
+        },
+        "speedup_joint_vs_vanilla_full": 1.19,
+        "speedup_joint_vs_mtp_full": 1.179,
+        "speedup_joint_vs_deer99": 2.454
+      }
+    }
+  }
+}

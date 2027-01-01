@@ -1,0 +1,748 @@
+{
+  "experiment_id": "v4-mbpp15-fence-ab",
+  "started_at": "2027-01-01T06:07:27.348088+00:00",
+  "finished_at": "2027-01-01T07:01:02.267647+00:00",
+  "git": {
+    "commit": "ce7a56ad826212cac727d38b2f84a87090c4221a",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Linux-5.4.0-42-generic-x86_64-with-glibc2.31",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "packages": {
+      "state-inference": null,
+      "PyYAML": "6.0.1",
+      "torch": "2.10.0",
+      "transformers": "5.5.3",
+      "peft": "0.10.0",
+      "datasets": "2.19.0",
+      "vllm": "0.19.0"
+    },
+    "cuda_version": null,
+    "gpu_information": null,
+    "gpu_status": "not_inspected_cpu_only_smoke"
+  },
+  "args": {
+    "experiment_id": "v4-mbpp15-fence-ab",
+    "model": "/data1/kdy/LLMs/Qwen3.5-9B",
+    "probe_ckpt": "results/runs/dualgate-v2/v2-code-adapt-001/code_adapted_seed42_probe.pt",
+    "kt1_probe_dir": "results/runs/dualgate-v2/v2-multidomain-vllm-001",
+    "kt1_feat_dir": "results/runs/dualgate-v2/v2-code-adapt-001",
+    "mbpp_jsonl": "data/dualgate_v2/mbpp_test_200.jsonl",
+    "stride": 256,
+    "tau1": 0.7,
+    "tau2": 0.85,
+    "w": 2,
+    "deer_tau": 0.95,
+    "mbpp_trial_tokens": 50,
+    "max_thinking_tokens": 2048,
+    "max_answer_tokens": 1024,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5,
+    "seed": 42,
+    "output_dir": "results/runs/dualgate-v2"
+  },
+  "summary": {
+    "methods": {
+      "full": {
+        "n": 15,
+        "passed_count": 14,
+        "pass_at_1_pct": 93.33,
+        "delta_pass_vs_full_pp": 0.0,
+        "delta_pass_vs_full_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_total_tokens": 1109.0,
+        "token_save_vs_full_pct": 0.0,
+        "mean_verify_calls": 0.0,
+        "mean_total_s": 65.41,
+        "p50_total_s": 48.49,
+        "speedup_vs_full": 1.0,
+        "speedup_vs_full_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_trial_dec_ms": 0.0,
+        "mean_gdn_snap_restore_ms": 0.0,
+        "mean_ch1_ch2_ms": 0.0,
+        "failure_types": {
+          "pass": 14,
+          "assertion_fail": 1
+        }
+      },
+      "deer_095": {
+        "n": 15,
+        "passed_count": 14,
+        "pass_at_1_pct": 93.33,
+        "delta_pass_vs_full_pp": 0.0,
+        "delta_pass_vs_full_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_total_tokens": 926.5,
+        "token_save_vs_full_pct": 16.46,
+        "mean_verify_calls": 1.33,
+        "mean_total_s": 54.07,
+        "p50_total_s": 36.17,
+        "speedup_vs_full": 1.21,
+        "speedup_vs_full_ci95": [
+          0.955,
+          1.615
+        ],
+        "mean_trial_dec_ms": 3850.4,
+        "mean_gdn_snap_restore_ms": 2.67,
+        "mean_ch1_ch2_ms": 0.0,
+        "failure_types": {
+          "pass": 14,
+          "assertion_fail": 1
+        }
+      },
+      "dualgate_nofence": {
+        "n": 15,
+        "passed_count": 14,
+        "pass_at_1_pct": 93.33,
+        "delta_pass_vs_full_pp": 0.0,
+        "delta_pass_vs_full_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_total_tokens": 764.5,
+        "token_save_vs_full_pct": 31.06,
+        "mean_verify_calls": 1.07,
+        "mean_total_s": 47.66,
+        "p50_total_s": 39.76,
+        "speedup_vs_full": 1.372,
+        "speedup_vs_full_ci95": [
+          1.034,
+          1.828
+        ],
+        "mean_trial_dec_ms": 0.0,
+        "mean_gdn_snap_restore_ms": 0.0,
+        "mean_ch1_ch2_ms": 43.31,
+        "failure_types": {
+          "pass": 14,
+          "assertion_fail": 1
+        }
+      },
+      "dualgate_fence": {
+        "n": 15,
+        "passed_count": 14,
+        "pass_at_1_pct": 93.33,
+        "delta_pass_vs_full_pp": 0.0,
+        "delta_pass_vs_full_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_total_tokens": 762.7,
+        "token_save_vs_full_pct": 31.22,
+        "mean_verify_calls": 1.07,
+        "mean_total_s": 46.19,
+        "p50_total_s": 34.42,
+        "speedup_vs_full": 1.416,
+        "speedup_vs_full_ci95": [
+          1.058,
+          1.926
+        ],
+        "mean_trial_dec_ms": 0.0,
+        "mean_gdn_snap_restore_ms": 0.0,
+        "mean_ch1_ch2_ms": 41.96,
+        "failure_types": {
+          "pass": 14,
+          "assertion_fail": 1
+        }
+      }
+    },
+    "per_problem_flips": [
+      {
+        "sample_id": "mbpp:test:496",
+        "full": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 758,
+          "ans_tok": 93,
+          "total_s": 50.2
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "deer_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 480,
+          "ans_tok": 124,
+          "total_s": 36.2
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 127,
+          "total_s": 40.1
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 124,
+          "total_s": 39.4
+        }
+      },
+      {
+        "sample_id": "mbpp:test:157",
+        "full": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 743,
+          "ans_tok": 115,
+          "total_s": 51.5
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 743,
+          "ans_tok": 115,
+          "total_s": 50.8
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 114,
+          "total_s": 39.8
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 111,
+          "total_s": 39.5
+        }
+      },
+      {
+        "sample_id": "mbpp:test:242",
+        "full": {
+          "passed": true,
+          "stop_reason": "budget_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 2048,
+          "ans_tok": 82,
+          "total_s": 126.6
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "deer_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 576,
+          "ans_tok": 15,
+          "total_s": 35.2
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 17,
+          "total_s": 33.7
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 14,
+          "total_s": 34.0
+        }
+      },
+      {
+        "sample_id": "mbpp:test:30",
+        "full": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 680,
+          "ans_tok": 143,
+          "total_s": 48.5
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 680,
+          "ans_tok": 143,
+          "total_s": 51.7
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 680,
+          "ans_tok": 143,
+          "total_s": 50.9
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 680,
+          "ans_tok": 143,
+          "total_s": 51.0
+        }
+      },
+      {
+        "sample_id": "mbpp:test:137",
+        "full": {
+          "passed": true,
+          "stop_reason": "budget_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 2048,
+          "ans_tok": 53,
+          "total_s": 122.7
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "budget_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 2048,
+          "ans_tok": 53,
+          "total_s": 132.7
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 1536,
+          "ans_tok": 54,
+          "total_s": 98.9
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 1536,
+          "ans_tok": 51,
+          "total_s": 99.7
+        }
+      },
+      {
+        "sample_id": "mbpp:test:475",
+        "full": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 349,
+          "ans_tok": 29,
+          "total_s": 22.3
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 349,
+          "ans_tok": 29,
+          "total_s": 22.2
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 349,
+          "ans_tok": 29,
+          "total_s": 23.5
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 349,
+          "ans_tok": 29,
+          "total_s": 23.7
+        }
+      },
+      {
+        "sample_id": "mbpp:test:224",
+        "full": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 413,
+          "ans_tok": 47,
+          "total_s": 27.4
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 413,
+          "ans_tok": 47,
+          "total_s": 27.2
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 413,
+          "ans_tok": 47,
+          "total_s": 28.9
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 413,
+          "ans_tok": 47,
+          "total_s": 28.7
+        }
+      },
+      {
+        "sample_id": "mbpp:test:141",
+        "full": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 1661,
+          "ans_tok": 201,
+          "total_s": 108.2
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 1661,
+          "ans_tok": 201,
+          "total_s": 121.0
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 303,
+          "total_s": 49.6
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 300,
+          "total_s": 49.6
+        }
+      },
+      {
+        "sample_id": "mbpp:test:95",
+        "full": {
+          "passed": true,
+          "stop_reason": "budget_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 2048,
+          "ans_tok": 39,
+          "total_s": 142.7
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "deer_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 608,
+          "ans_tok": 37,
+          "total_s": 50.5
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 39,
+          "total_s": 42.6
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 36,
+          "total_s": 32.3
+        }
+      },
+      {
+        "sample_id": "mbpp:test:89",
+        "full": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 492,
+          "ans_tok": 18,
+          "total_s": 28.0
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 492,
+          "ans_tok": 18,
+          "total_s": 31.1
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 492,
+          "ans_tok": 18,
+          "total_s": 29.9
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 492,
+          "ans_tok": 18,
+          "total_s": 29.9
+        }
+      },
+      {
+        "sample_id": "mbpp:test:31",
+        "full": {
+          "passed": false,
+          "stop_reason": "budget_stop",
+          "failure_type": "assertion_fail",
+          "grade_msg": "AssertionError",
+          "think_tok": 2048,
+          "ans_tok": 219,
+          "total_s": 121.8
+        },
+        "deer_095": {
+          "passed": false,
+          "stop_reason": "deer_early_stop",
+          "failure_type": "assertion_fail",
+          "grade_msg": "AssertionError",
+          "think_tok": 1696,
+          "ans_tok": 224,
+          "total_s": 113.0
+        },
+        "dualgate_nofence": {
+          "passed": false,
+          "stop_reason": "budget_stop",
+          "failure_type": "assertion_fail",
+          "grade_msg": "AssertionError",
+          "think_tok": 2048,
+          "ans_tok": 219,
+          "total_s": 131.0
+        },
+        "dualgate_fence": {
+          "passed": false,
+          "stop_reason": "budget_stop",
+          "failure_type": "assertion_fail",
+          "grade_msg": "AssertionError",
+          "think_tok": 2048,
+          "ans_tok": 216,
+          "total_s": 129.1
+        }
+      },
+      {
+        "sample_id": "mbpp:test:464",
+        "full": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 516,
+          "ans_tok": 86,
+          "total_s": 32.4
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 516,
+          "ans_tok": 86,
+          "total_s": 35.5
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 91,
+          "total_s": 34.6
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 88,
+          "total_s": 34.4
+        }
+      },
+      {
+        "sample_id": "mbpp:test:503",
+        "full": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 534,
+          "ans_tok": 126,
+          "total_s": 37.7
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 534,
+          "ans_tok": 126,
+          "total_s": 39.7
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 534,
+          "ans_tok": 126,
+          "total_s": 42.5
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 534,
+          "ans_tok": 126,
+          "total_s": 38.3
+        }
+      },
+      {
+        "sample_id": "mbpp:test:64",
+        "full": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 540,
+          "ans_tok": 27,
+          "total_s": 33.2
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 540,
+          "ans_tok": 27,
+          "total_s": 34.6
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 26,
+          "total_s": 39.4
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "dualgate_early_stop",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 512,
+          "ans_tok": 23,
+          "total_s": 33.8
+        }
+      },
+      {
+        "sample_id": "mbpp:test:203",
+        "full": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 416,
+          "ans_tok": 63,
+          "total_s": 27.9
+        },
+        "deer_095": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 416,
+          "ans_tok": 63,
+          "total_s": 29.7
+        },
+        "dualgate_nofence": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 416,
+          "ans_tok": 63,
+          "total_s": 29.6
+        },
+        "dualgate_fence": {
+          "passed": true,
+          "stop_reason": "natural_end_think",
+          "failure_type": "pass",
+          "grade_msg": "pass",
+          "think_tok": 416,
+          "ans_tok": 63,
+          "total_s": 29.7
+        }
+      }
+    ]
+  }
+}

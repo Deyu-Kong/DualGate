@@ -1,0 +1,45 @@
+{
+  "model": "Qwen4-35B-A3B",
+  "hardware": "2x NVIDIA RTX A6000 (node32 GPU 0 + GPU 3), Driver 535.129.03 (CUDA 12.2 max)",
+  "environment": ".venv-qwen4 (Python 3.11.9, PyTorch 2.10.0+cu128, Triton 3.8.0, transformers 5.27.1, fla 0.6.2)",
+  "engine_script": "scripts/qwen4_turbo_engine.py",
+  "numerical_verification": {
+    "causal_conv1d_update_out_max_diff": 0.03125,
+    "causal_conv1d_update_state_diff": 0.0,
+    "triton_moe_n1_cos_sim": 0.999989,
+    "triton_moe_n8_cos_sim": 0.999988,
+    "triton_moe_n16_cos_sim": 0.999986,
+    "triton_moe_n32_cos_sim": 0.999987,
+    "triton_moe_n64_cos_sim": 0.999987,
+    "triton_flash_decode_gqa_cos_sim": 0.999997,
+    "e2e_greedy_16tok_exact_match": "16/16"
+  },
+  "prior_reference_qwen35_9b": {
+    "hf_eager_b1_gsm8k_tok_per_s": 13.35,
+    "hf_eager_b1_math500_tok_per_s": 13.86,
+    "hf_eager_b1_mbpp_tok_per_s": 13.30,
+    "hf_eager_b1_cruxeval_tok_per_s": 14.34,
+    "hf_eager_b1_bfcl_tok_per_s": 10.33,
+    "vllm_019_humaneval_agg_tok_per_s": 861.5,
+    "vllm_019_mmlu_pro_agg_tok_per_s": 840.5,
+    "vllm_019_lcb_agg_tok_per_s": 764.3
+  },
+  "qwen4_optimization_progression": {
+    "baseline_hf_eager_b1": {"per_stream_tok_per_s": 4.68, "agg_tok_per_s": 4.68, "tpot_ms": 213.7},
+    "nohooks_bmm_moe_b32": {"per_stream_tok_per_s": 2.13, "agg_tok_per_s": 68.05, "tpot_ms": 470.2},
+    "cudagraph_v1_b1": {"per_stream_tok_per_s": 42.60, "agg_tok_per_s": 42.60, "tpot_ms": 23.5},
+    "cudagraph_v1_b48": {"per_stream_tok_per_s": 4.29, "agg_tok_per_s": 205.9, "tpot_ms": 233.1}
+  },
+  "cudagraph_v2_single_batch": [
+    {"batch_size": 1,  "prefill_ms": 228.2,  "decode64_s": 1.26, "tpot_ms": 19.7, "per_stream_tok_per_s": 50.82, "agg_tok_per_s": 50.8,  "peak_vram_gb": [35.2, 35.2]},
+    {"batch_size": 8,  "prefill_ms": 299.2,  "decode64_s": 2.18, "tpot_ms": 34.1, "per_stream_tok_per_s": 29.30, "agg_tok_per_s": 234.4, "peak_vram_gb": [36.2, 36.3]},
+    {"batch_size": 16, "prefill_ms": 462.1,  "decode64_s": 2.43, "tpot_ms": 37.9, "per_stream_tok_per_s": 26.36, "agg_tok_per_s": 421.7, "peak_vram_gb": [37.2, 37.6]},
+    {"batch_size": 32, "prefill_ms": 819.1,  "decode64_s": 2.69, "tpot_ms": 42.0, "per_stream_tok_per_s": 23.82, "agg_tok_per_s": 762.1, "peak_vram_gb": [39.3, 40.0]},
+    {"batch_size": 48, "prefill_ms": 1199.7, "decode64_s": 3.27, "tpot_ms": 51.1, "per_stream_tok_per_s": 19.58, "agg_tok_per_s": 939.9, "peak_vram_gb": [41.4, 42.5]}
+  ],
+  "cudagraph_v2_pipelined_2mb": [
+    {"layout": "2x16", "batch_size": 32, "prefill_ms": 972.5,  "decode64_s": 2.65, "tpot_ms": 41.4, "per_stream_tok_per_s": 24.13, "agg_tok_per_s": 772.3,  "peak_vram_gb": [41.4, 42.5]},
+    {"layout": "2x24", "batch_size": 48, "prefill_ms": 1278.1, "decode64_s": 2.58, "tpot_ms": 40.3, "per_stream_tok_per_s": 24.82, "agg_tok_per_s": 1191.5, "peak_vram_gb": [41.4, 42.5]},
+    {"layout": "2x32", "batch_size": 64, "prefill_ms": 1677.7, "decode64_s": 2.93, "tpot_ms": 45.8, "per_stream_tok_per_s": 21.81, "agg_tok_per_s": 1395.9, "peak_vram_gb": [42.1, 43.8]}
+  ]
+}

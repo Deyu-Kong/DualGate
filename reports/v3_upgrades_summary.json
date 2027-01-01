@@ -1,0 +1,385 @@
+{
+  "plan_a_math": {
+    "test_gsm8k": {
+      "otv_alpha_010": {
+        "acc": 94.0,
+        "delta": 0.5,
+        "ci95": [
+          0.0,
+          1.5
+        ],
+        "save": 44.45,
+        "calls": 9.1,
+        "fs_pct": 0.0
+      },
+      "per1024_alpha_010": {
+        "acc": 96.0,
+        "delta": 2.5,
+        "ci95": [
+          0.5,
+          5.0
+        ],
+        "save": 60.49,
+        "calls": 1.49,
+        "fs_pct": 0.5
+      },
+      "dg_alpha_010": {
+        "acc": 96.5,
+        "delta": 3.0,
+        "ci95": [
+          1.0,
+          5.5
+        ],
+        "save": 64.95,
+        "calls": 1.72,
+        "fs_pct": 0.5
+      },
+      "otv_alpha_015": {
+        "acc": 94.0,
+        "delta": 0.5,
+        "ci95": [
+          0.0,
+          1.5
+        ],
+        "save": 46.81,
+        "calls": 8.71,
+        "fs_pct": 0.0
+      },
+      "per1024_alpha_015": {
+        "acc": 96.5,
+        "delta": 3.0,
+        "ci95": [
+          1.0,
+          5.5
+        ],
+        "save": 64.25,
+        "calls": 1.34,
+        "fs_pct": 0.5
+      },
+      "dg_alpha_015": {
+        "acc": 96.0,
+        "delta": 2.5,
+        "ci95": [
+          0.0,
+          5.0
+        ],
+        "save": 66.85,
+        "calls": 1.57,
+        "fs_pct": 1.0
+      }
+    },
+    "test_math500": {
+      "otv_alpha_010": {
+        "acc": 86.2,
+        "delta": 0.0,
+        "ci95": [
+          -0.6,
+          0.6
+        ],
+        "save": 6.83,
+        "calls": 21.24,
+        "fs_pct": 0.4
+      },
+      "per1024_alpha_010": {
+        "acc": 87.2,
+        "delta": 1.0,
+        "ci95": [
+          -0.2,
+          2.4
+        ],
+        "save": 20.48,
+        "calls": 4.43,
+        "fs_pct": 1.6
+      },
+      "dg_alpha_010": {
+        "acc": 88.4,
+        "delta": 2.2,
+        "ci95": [
+          0.6,
+          3.8
+        ],
+        "save": 24.65,
+        "calls": 3.32,
+        "fs_pct": 2.2
+      },
+      "otv_alpha_015": {
+        "acc": 86.2,
+        "delta": 0.0,
+        "ci95": [
+          -0.6,
+          0.6
+        ],
+        "save": 7.97,
+        "calls": 21.01,
+        "fs_pct": 0.6
+      },
+      "per1024_alpha_015": {
+        "acc": 87.0,
+        "delta": 0.8,
+        "ci95": [
+          -0.8,
+          2.4
+        ],
+        "save": 24.76,
+        "calls": 4.23,
+        "fs_pct": 2.2
+      },
+      "dg_alpha_015": {
+        "acc": 89.0,
+        "delta": 2.8,
+        "ci95": [
+          1.0,
+          4.6
+        ],
+        "save": 29.51,
+        "calls": 2.92,
+        "fs_pct": 2.6
+      }
+    },
+    "test_aime": {
+      "otv_alpha_010": {
+        "acc": 46.67,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "save": 0.0,
+        "calls": 31.46,
+        "fs_pct": 0.0
+      },
+      "per1024_alpha_010": {
+        "acc": 46.67,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "save": 0.47,
+        "calls": 7.73,
+        "fs_pct": 0.0
+      },
+      "dg_alpha_010": {
+        "acc": 47.5,
+        "delta": 0.83,
+        "ci95": [
+          0.0,
+          2.08
+        ],
+        "save": 5.25,
+        "calls": 2.07,
+        "fs_pct": 0.42
+      },
+      "otv_alpha_015": {
+        "acc": 46.67,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "save": 0.0,
+        "calls": 31.46,
+        "fs_pct": 0.0
+      },
+      "per1024_alpha_015": {
+        "acc": 46.67,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "save": 1.26,
+        "calls": 7.67,
+        "fs_pct": 0.0
+      },
+      "dg_alpha_015": {
+        "acc": 48.33,
+        "delta": 1.67,
+        "ci95": [
+          0.42,
+          3.33
+        ],
+        "save": 7.85,
+        "calls": 1.8,
+        "fs_pct": 0.83
+      }
+    }
+  },
+  "plan_b_ood": {
+    "mbpp_test_200": {
+      "uada_online_fixed": {
+        "acc": 75.5,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "save": 13.63,
+        "calls": 1.07,
+        "fs_pct": 0.0
+      },
+      "uada_online_alpha010": {
+        "acc": 75.5,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "save": 9.62,
+        "calls": 1.16,
+        "fs_pct": 0.0
+      }
+    },
+    "humaneval_164": {
+      "uada_online_fixed": {
+        "acc": 95.12,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "save": 14.76,
+        "calls": 0.9,
+        "fs_pct": 0.61
+      },
+      "uada_online_alpha010": {
+        "acc": 95.12,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "save": 10.76,
+        "calls": 0.99,
+        "fs_pct": 0.0
+      }
+    },
+    "livecodebench_v5_120": {
+      "uada_online_fixed": {
+        "acc": 29.49,
+        "delta": -1.28,
+        "ci95": [
+          -5.13,
+          2.56
+        ],
+        "save": 14.91,
+        "calls": 4.18,
+        "fs_pct": 10.26
+      },
+      "uada_online_alpha010": {
+        "acc": 32.05,
+        "delta": 1.28,
+        "ci95": [
+          0.0,
+          3.85
+        ],
+        "save": 10.88,
+        "calls": 4.6,
+        "fs_pct": 2.56
+      }
+    },
+    "mmlu_pro_300": {
+      "uada_online_fixed": {
+        "acc": 77.0,
+        "delta": 2.67,
+        "ci95": [
+          0.67,
+          5.0
+        ],
+        "save": 27.15,
+        "calls": 3.9,
+        "fs_pct": 6.0
+      },
+      "uada_online_alpha010": {
+        "acc": 77.0,
+        "delta": 2.67,
+        "ci95": [
+          1.0,
+          4.67
+        ],
+        "save": 22.11,
+        "calls": 4.22,
+        "fs_pct": 2.0
+      }
+    }
+  },
+  "plan_c_contrastive": {
+    "test_gsm8k": {
+      "acc": 96.0,
+      "delta": 2.5,
+      "ci95": [
+        -0.5,
+        5.5
+      ],
+      "save": 73.42,
+      "calls": 1.09,
+      "fs_pct": 3.5
+    },
+    "test_math500": {
+      "acc": 88.8,
+      "delta": 2.6,
+      "ci95": [
+        0.6,
+        4.8
+      ],
+      "save": 30.61,
+      "calls": 2.71,
+      "fs_pct": 4.0
+    },
+    "test_aime": {
+      "acc": 48.75,
+      "delta": 2.08,
+      "ci95": [
+        0.42,
+        3.75
+      ],
+      "save": 7.36,
+      "calls": 1.71,
+      "fs_pct": 0.83
+    },
+    "mbpp_test_200": {
+      "acc": 75.5,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "save": 8.86,
+      "calls": 1.19,
+      "fs_pct": 0.5
+    },
+    "humaneval_164": {
+      "acc": 95.12,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "save": 2.37,
+      "calls": 1.13,
+      "fs_pct": 0.0
+    },
+    "livecodebench_v5_120": {
+      "acc": 30.77,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "save": 5.07,
+      "calls": 5.29,
+      "fs_pct": 0.0
+    },
+    "mmlu_pro_300": {
+      "acc": 77.33,
+      "delta": 3.0,
+      "ci95": [
+        1.33,
+        5.0
+      ],
+      "save": 17.19,
+      "calls": 4.59,
+      "fs_pct": 2.33
+    }
+  }
+}
